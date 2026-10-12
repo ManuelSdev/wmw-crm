@@ -1,0 +1,5 @@
+# Secretos y contraseñas de Directus y PostgreSQL
+.env
+
+# Persistencia local de los contenedores (base de datos y uploads)
+.data/

@@ -1,0 +1,35 @@
+{
+    "name": "wmw-crm-workspace",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspaces/wmw-crm",
+    "overrideCommand": false,
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "/usr/local/bin/python",
+                "python.terminal.activateEnvironment": true,
+                "editor.formatOnSave": true,
+                "workbench.colorCustomizations": {
+                    "activityBar.foreground": "#4ee2ec",
+                    "activityBar.border": "#4ee2ec",
+                    "activityBar.inactiveForeground": "#4ee2ec66",
+                    "statusBar.background": "#4ee2ec",
+                    "statusBar.foreground": "#282a36",
+                    "statusBarItem.hoverBackground": "#30bcc5"
+                }
+            },
+            "extensions": [
+                "rooveterinaryinc.roo-cline",
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    },
+    // Fix de ripgrep para que Roo Code no aborte al indexar en Podman/Debian
+    "postAttachCommand": "sudo sh -c 'for d in /home/vscode/.vscode-server/bin/*; do if [ -d \"$d\" ]; then mkdir -p \"$d/node_modules/@vscode/ripgrep/bin\" && ln -sf /usr/bin/rg \"$d/node_modules/@vscode/ripgrep/bin/rg\"; fi; done'",
+    "remoteUser": "vscode",
+    "containerUser": "vscode",
+    "updateRemoteUserUID": false
+}

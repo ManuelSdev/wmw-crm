@@ -1,0 +1,64 @@
+services:
+  # 1. TU TALLER DE TRABAJO (Aquí entra VS Code con Roo Code y tus herramientas)
+  workspace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      # Montaje bind de la raíz del repo con flag :Z para SELinux en Bluefin
+      - ..:/workspaces/wmw-crm:Z
+    userns_mode: "keep-id"
+    tty: true
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    networks:
+      - wmw-net
+    depends_on:
+      - directus
+
+  # 2. EL MOTOR DE BASE DE DATOS (Persistencia estandarizada en .data/postgres)
+  db:
+    image: postgres:16-alpine
+    container_name: wmw_db
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-directus}
+      POSTGRES_USER: ${DB_USER:-directus}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-directuspassword}
+    volumes:
+      # Misma ruta estándar que en el bootcamp con SELinux :Z
+      - ../.data/postgres:/var/lib/postgresql/data:Z
+    userns_mode: "keep-id"
+    restart: unless-stopped
+    networks:
+      - wmw-net
+
+  # 3. EL SERVIDOR DE DIRECTUS (La interfaz del CRM y motor de APIs)
+  directus:
+    image: directus/directus:latest
+    container_name: wmw_directus
+    ports:
+      # Puerto publicado hacia tu navegador en Bluefin
+      - "8055:8055"
+    environment:
+      KEY: ${KEY:-directus-wmw-key-local-12345}
+      SECRET: ${SECRET:-directus-wmw-secret-local-12345}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@wmw.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-adminpassword123}
+      DB_CLIENT: pg
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-directus}
+      DB_USER: ${DB_USER:-directus}
+      DB_PASSWORD: ${DB_PASSWORD:-directuspassword}
+    volumes:
+      # Almacén local de documentos e imágenes bajo el mismo paraguas .data/
+      - ../.data/uploads:/directus/uploads:Z
+    userns_mode: "keep-id"
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - wmw-net
+
+networks:
+  wmw-net:
+    driver: bridge

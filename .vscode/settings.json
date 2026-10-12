@@ -1,0 +1,13 @@
+{
+    "workbench.colorCustomizations": {
+        // Verde Menta / Salvia: Identificador visual WMW CRM (Tom)
+        "activityBar.foreground": "#52d68a",
+        "activityBar.border": "#52d68a",
+        // 40% de opacidad (hex 66) para iconos secundarios
+        "activityBar.inactiveForeground": "#52d68a66",
+        // Barra inferior sólida con contraste en verde bosque oscuro profundo
+        "statusBar.background": "#52d68a",
+        "statusBar.foreground": "#0f2d1c",
+        "statusBarItem.hoverBackground": "#3eb873"
+    }
+}
