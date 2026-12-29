@@ -3,10 +3,6 @@ FROM node:22-bookworm-slim AS node-source
 
 # 2. Contenedor de desarrollo oficial de Microsoft (Debian Bookworm)
 FROM mcr.microsoft.com/devcontainers/python:3.12-bookworm
-ENV DEBIAN_FRONTEND=noninteractive
-
-# Instalar ripgrep en el sistema base (obligatorio para Roo Code)
-RUN apt-get update && apt-get install -y ripgrep && rm -rf /var/lib/apt/lists/*
 
 # Extraer Node.js y npm directamente de la imagen oficial
 COPY --from=node-source /usr/local/bin/node /usr/local/bin/node

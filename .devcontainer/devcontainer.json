@@ -20,15 +20,12 @@
                 }
             },
             "extensions": [
-                "rooveterinaryinc.roo-cline",
                 "ms-python.python",
                 "ms-python.vscode-pylance",
                 "esbenp.prettier-vscode"
             ]
         }
     },
-    // Fix de ripgrep para que Roo Code no aborte al indexar en Podman/Debian
-    "postAttachCommand": "sudo sh -c 'for d in /home/vscode/.vscode-server/bin/*; do if [ -d \"$d\" ]; then mkdir -p \"$d/node_modules/@vscode/ripgrep/bin\" && ln -sf /usr/bin/rg \"$d/node_modules/@vscode/ripgrep/bin/rg\"; fi; done'",
     "remoteUser": "vscode",
     "containerUser": "vscode",
     "updateRemoteUserUID": false
